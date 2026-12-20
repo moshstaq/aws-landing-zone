@@ -2,6 +2,8 @@
 # Registers GitHub's OIDC issuer with this AWS account.
 # One provider per account — all repositories share this registration.
 
+data "aws_caller_identity" "current" {}
+
 resource "aws_iam_openid_connect_provider" "github" {
   url = "https://token.actions.githubusercontent.com"
 
@@ -131,7 +133,7 @@ data "aws_iam_policy_document" "terraform_state" {
       "dynamodb:DeleteItem"
     ]
     resources = [
-      "arn:aws:dynamodb:us-east-1:688365520256:table/stratum-tfstate-lock"
+      "arn:aws:dynamodb:us-east-1:${data.aws_caller_identity.current.account_id}:table/stratum-tfstate-lock"
     ]
   }
 }
@@ -768,7 +770,7 @@ data "aws_iam_policy_document" "stratum_platform_permissions" {
       "dynamodb:DeleteItem"
     ]
     resources = [
-      "arn:aws:dynamodb:us-east-1:688365520256:table/stratum-tfstate-lock"
+      "arn:aws:dynamodb:us-east-1:${data.aws_caller_identity.current.account_id}:table/stratum-tfstate-lock"
     ]
   }
 }
