@@ -4,6 +4,8 @@ resource "random_string" "suffix" {
   upper   = false
 }
 
+data "aws_caller_identity" "current" {}
+
 # ── Application S3 Bucket ─────────────────────────────────────────────────────
 # General purpose application storage for Stratum Retail Group.
 # Stores diagnostic data, access logs, and static assets.
@@ -100,7 +102,7 @@ data "aws_iam_policy_document" "application_bucket_policy" {
 
     principals {
       type        = "AWS"
-      identifiers = ["arn:aws:iam::688365520256:role/role-terraform-aws-landing-zone"]
+      identifiers = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/role-terraform-aws-landing-zone"]
     }
 
     actions = ["s3:*"]
